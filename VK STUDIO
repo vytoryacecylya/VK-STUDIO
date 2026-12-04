@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VK STUDIO | Do conceito à tela — Design, Vídeo, Sistemas & Automação</title>
+    <meta name="description" content="Do conceito à tela: Design, Edição de Vídeo, Desenvolvimento de Sistemas e Automação sob medida para escalar sua empresa.">
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        vk: {
+                            black: '#09090b',
+                            charcoal: '#18181b',
+                            surface: '#1f1f24',
+                            purple: '#7c3aed',
+                            purpleBright: '#9333ea',
+                            silver: '#f8fafc',
+                            metallic: '#cbd5e1'
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#09090b] text-[#f8fafc] font-sans antialiased selection:bg-[#7c3aed] selection:text-white overflow-x-hidden">
+
+    <!-- Efeitos de Luz Ambiente (Roxo & Prata) -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
+        <div class="absolute -top-48 -left-48 w-[34rem] h-[34rem] bg-[#7c3aed]/15 rounded-full blur-[140px]"></div>
+        <div class="absolute top-1/3 -right-48 w-[32rem] h-[32rem] bg-[#9333ea]/12 rounded-full blur-[150px]"></div>
+        <div class="absolute -bottom-48 left-1/3 w-[30rem] h-[30rem] bg-[#cbd5e1]/5 rounded-full blur-[130px]"></div>
+    </div>
+
+    <!-- 1) HEADER FIXO -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-[#09090b]/85 backdrop-blur-xl border-b border-white/10 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logotipo Geométrico VK STUDIO com Anéis Duplos Roxos -->
+                <a href="#" class="flex items-center gap-3.5 group focus:outline-none">
+                    <div class="relative w-12 h-12 flex items-center justify-center">
+                        <svg viewBox="0 0 100 100" class="w-12 h-12 drop-shadow-[0_0_12px_rgba(124,58,237,0.55)] group-hover:drop-shadow-[0_0_20px_rgba(147,51,234,0.85)] transition-all duration-300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="50" cy="50" r="47" fill="#09090b"/>
+                            <!-- Anéis Duplos Roxos -->
+                            <circle cx="50" cy="50" r="45" stroke="#7c3aed" stroke-width="2.5"/>
+                            <circle cx="50" cy="50" r="39.5" stroke="#9333ea" stroke-width="1.5" stroke-opacity="0.85"/>
+                            <!-- V Geométrico Prata/Branco -->
+                            <path d="M25 34H34.5L43 55.5L51.5 34H60.5L46.8 67H39.2L25 34Z" fill="#f8fafc"/>
+                            <!-- K Geométrico Roxo Vibrante -->
+                            <path d="M55.5 34H64V48.5L76.5 34H86.5L71.8 50L87 67H76.5L64 52.8V67H55.5V34Z" fill="#9333ea"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-display font-extrabold text-xl tracking-wide leading-none flex items-center gap-1.5">
+                            <span><span class="text-[#f8fafc]">V</span><span class="text-[#9333ea]">K</span></span>
+                            <span class="text-[#cbd5e1] font-semibold text-sm tracking-[0.24em]">STUDIO</span>
+                        </span>
+                        <span class="text-[10px] uppercase tracking-[0.2em] text-zinc-400 mt-1">Do conceito à tela</span>
+                    </div>
+                </a>
+
+                <!-- Links de Navegação Desktop -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-[#cbd5e1]">
+                    <a href="#servicos" class="hover:text-[#9333ea] transition-colors">Serviços</a>
+                    <a href="#processo" class="hover:text-[#9333ea] transition-colors">Processo</a>
+                    <a href="#portfolio" class="hover:text-[#9333ea] transition-colors">Portfólio</a>
+                    <a href="#pacotes" class="hover:text-[#9333ea] transition-colors">Pacotes</a>
+                </nav>
+
+                <!-- Botão CTA & Menu Mobile -->
+                <div class="flex items-center gap-3">
+                    <a href="#orcamento" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#7c3aed] to-[#9333ea] hover:from-[#6d28d9] hover:to-[#7e22ce] text-white font-semibold text-sm shadow-[0_0_22px_rgba(124,58,237,0.4)] hover:shadow-[0_0_32px_rgba(147,51,234,0.65)] transition-all active:scale-95">
+                        <span>Solicitar Orçamento</span>
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                    </a>
+                    <button id="mobile-menu-btn" type="button" aria-label="Abrir Menu" class="md:hidden p-3 rounded-xl bg-[#18181b] border border-white/10 text-[#f8fafc] hover:border-[#7c3aed] transition-colors">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-[#18181b] border-b border-white/10 px-4 pt-2 pb-6 space-y-2">
+            <a href="#servicos" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-[#cbd5e1] hover:bg-white/5 hover:text-[#9333ea]">Serviços</a>
+            <a href="#processo" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-[#cbd5e1] hover:bg-white/5 hover:text-[#9333ea]">Processo (Do Conceito à Tela)</a>
+            <a href="#portfolio" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-[#cbd5e1] hover:bg-white/5 hover:text-[#9333ea]">Portfólio & Cases</a>
+            <a href="#pacotes" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-[#cbd5e1] hover:bg-white/5 hover:text-[#9333ea]">Pacotes Comerciais</a>
+            <div class="pt-2">
+                <a href="#orcamento" class="mobile-link flex items-center justify-center gap-2 w-full px-5 py-3.5 rounded-xl bg-gradient-to-r from-[#7c3aed] to-[#9333ea] text-white font-semibold text-base shadow-lg">
+                    <span>Solicitar Orçamento</span>
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2) HERO SECTION DE ALTO IMPACTO -->
+    <section class="relative z-10 pt-32 pb-20 lg:pt-44 lg:pb-28 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+                <!-- Coluna Esquerda: Headline & CTAs -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#18181b] border border-[#7c3aed]/40 text-xs sm:text-sm font-medium text-[#cbd5e1] mb-6 shadow-[0_0_24px_rgba(124,58,237,0.18)]">
+                        <span class="w-2 h-2 rounded-full bg-[#9333ea] animate-ping"></span>
+                        <span>Estúdio Criativo & Engenharia Digital B2B</span>
+                    </div>
+
+                    <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[3.3rem] text-[#f8fafc] leading-[1.12] tracking-tight mb-6">
+                        <span class="bg-gradient-to-r from-[#f8fafc] via-[#cbd5e1] to-[#9333ea] bg-clip-text text-transparent">Do conceito à tela:</span> Design, Vídeo e Sistemas sob medida para escalar sua empresa.
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-[#cbd5e1]/80 leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
+                        Unimos posicionamento visual de alto padrão, edição audiovisual orientada à retenção e engenharia de software com automações para aumentar suas vendas e eliminar gargalos operacionais.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#orcamento" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-gradient-to-r from-[#7c3aed] to-[#9333ea] hover:from-[#6d28d9] hover:to-[#7e22ce] text-white font-semibold text-base shadow-[0_0_30px_rgba(124,58,237,0.45)] hover:shadow-[0_0_40px_rgba(147,51,234,0.7)] transition-all active:scale-95">
+                            <span>Solicitar Orçamento</span>
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>
+                        </a>
+                        <a href="#portfolio" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-[#18181b] hover:bg-[#222227] text-[#f8fafc] border border-white/10 hover:border-[#7c3aed]/60 font-semibold text-base transition-all">
+                            <span>Explorar Projetos</span>
+                            <svg class="w-5 h-5 text-[#9333ea]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+                        </a>
+                    </div>
+
+                    <!-- Métricas de Autoridade -->
+                    <div class="grid grid-cols-3 gap-4 sm:gap-8 pt-10 mt-10 border-t border-white/10 max-w-xl mx-auto lg:mx-0">
+                        <div>
+                            <p class="font-display font-extrabold text-2xl sm:text-3xl text-[#f8fafc]">360°</p>
+                            <p class="text-xs sm:text-sm text-zinc-400 mt-1">Visual + Código integrados</p>
+                        </div>
+                        <div>
+                            <p class="font-display font-extrabold text-2xl sm:text-3xl text-[#9333ea]">+3.2x</p>
+                            <p class="text-xs sm:text-sm text-zinc-400 mt-1">Retenção média em vídeos</p>
+                        </div>
+                        <div>
+                            <p class="font-display font-extrabold text-2xl sm:text-3xl text-[#cbd5e1]">100%</p>
+                            <p class="text-xs sm:text-sm text-zinc-400 mt-1">Soluções sob medida</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Coluna Direita: Mockup Interativo Glassmorphism (Roxo & Prata) -->
+                <div class="lg:col-span-5">
+                    <div class="relative animate-float">
+                        <div class="absolute -inset-1 bg-gradient-to-tr from-[#7c3aed] via-[#9333ea]/50 to-[#cbd5e1]/40 rounded-3xl blur-xl opacity-40" aria-hidden="true"></div>
+
+                        <div class="relative rounded-2xl bg-[#18181b]/85 backdrop-blur-2xl border border-white/15 p-5 sm:p-6 shadow-2xl">
+                            <!-- Barra Superior -->
+                            <div class="flex items-center justify-between pb-4 mb-5 border-b border-white/10">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-3 h-3 rounded-full bg-[#cbd5e1]/30"></span>
+                                    <span class="w-3 h-3 rounded-full bg-[#7c3aed]/60"></span>
+                                    <span class="w-3 h-3 rounded-full bg-[#9333ea]"></span>
+                                </div>
+                                <div class="flex items-center gap-1.5 bg-[#09090b] px-3 py-1 rounded-lg border border-white/10">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                                    <span class="text-[11px] font-mono text-[#cbd5e1]">VK_OS // v2.6</span>
+                                </div>
+                            </div>
+
+                            <!-- 3 Abas Interativas do Mockup -->
+                            <div class="grid grid-cols-3 gap-2 p-1 rounded-xl bg-[#09090b] border border-white/10 mb-5" id="hero-mockup-tabs">
+                                <button type="button" data-preview="design" class="mockup-tab py-2 px-2 rounded-lg text-xs font-semibold bg-gradient-to-r from-[#7c3aed] to-[#9333ea] text-white transition-all cursor-pointer">
+                                    Design & UI
+                                </button>
+                                <button type="button" data-preview="video" class="mockup-tab py-2 px-2 rounded-lg text-xs font-semibold text-zinc-400 hover:text-white transition-all cursor-pointer">
+                                    Vídeo & Motion
+                                </button>
+                                <button type="button" data-preview="sistemas" class="mockup-tab py-2 px-2 rounded-lg text-xs font-semibold text-zinc-400 hover:text-white transition-all cursor-pointer">
+                                    Sistemas & API
+                                </button>
+                            </div>
+
+                            <!-- Painel Dinâmico do Mockup -->
+                            <div id="hero-mockup-content" class="space-y-4">
+                                <div class="p-4 rounded-xl bg-[#09090b]/90 border border-white/10">
+                                    <div class="flex items-center justify-between mb-3">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-10 h-10 rounded-xl bg-[#7c3aed]/20 border border-[#7c3aed]/50 flex items-center justify-center text-[#9333ea]">
+                                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+                                            </div>
+                                            <div>
+                                                <p class="text-sm font-bold text-[#f8fafc]">Identidade & Design System</p>
+                                                <p class="text-xs text-zinc-400">Componentes escaláveis + UI/UX</p>
+                                            </div>
+                                        </div>
+                                        <span class="text-[11px] font-semibold text-[#cbd5e1] bg-white/10 px-2.5 py-1 rounded-md">Figma / Web</span>
+                                    </div>
+                                    <div class="grid grid-cols-3 gap-2 pt-2">
+                                        <div class="h-12 rounded-lg bg-gradient-to-br from-[#7c3aed] to-[#9333ea] flex items-end p-1.5">
+                                            <span class="text-[9px] font-mono text-white/90">#7C3AED</span>
+                                        </div>
+                                        <div class="h-12 rounded-lg bg-gradient-to-br from-[#f8fafc] to-[#cbd5e1] flex items-end p-1.5">
+                                            <span class="text-[9px] font-mono text-zinc-900 font-bold">#CBD5E1</span>
+                                        </div>
+                                        <div class="h-12 rounded-lg bg-[#18181b] border border-white/15 flex items-end p-1.5">
+                                            <span class="text-[9px] font-mono text-zinc-300">#09090B</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="p-4 rounded-xl bg-[#09090b]/90 border border-[#7c3aed]/40 flex items-center justify-between">
+                                    <div>
+                                        <p class="text-xs text-zinc-400">Taxa de Conversão Visual</p>
+                                        <p class="font-display font-bold text-lg text-[#f8fafc] mt-0.5">+148% em Campanhas B2B</p>
+                                    </div>
+                                    <div class="w-11 h-11 rounded-full border-2 border-[#9333ea] flex items-center justify-center text-xs font-bold text-[#f8fafc] shadow-[0_0_15px_rgba(147,51,234,0.4)]">
+                                        98%
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3) SEÇÃO DE 4 PILARES DE SERVIÇOS -->
+    <section id="servicos" class="relative z-10 py-20 lg:py-28 px-4 sm:px-6 lg:px-8 border-t border-white/10 bg-[#18181b]/40">
+        <div class="max-w-7xl mx-auto">
+            <div class="max-w-3xl mx-auto text-center mb-16">
+                <span class="text-xs font-bold uppercase tracking-[0.22em] text-[#9333ea]">Nossos Pilares</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-[#f8fafc] mt-3 mb-4">
+                    Soluções completas para posicionar e automatizar sua empresa
+                </h2>
+                <p class="text-zinc-400 text-base sm:text-lg">
+                    Do impacto visual imediato à engenharia de sistemas internos: construímos cada peça para gerar autoridade, retenção e escala.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Pilar 1: Design & Identidade Visual -->
+                <div class="group rounded-2xl bg-[#18181b] border border-white/10 hover:border-[#7c3aed] p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_12px_35px_rgba(124,58,237,0.18)] flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-[#7c3aed]/25 to-[#9333ea]/10 border border-[#7c3aed]/40 flex items-center justify-center text-[#9333ea] mb-6 group-hover:scale-110 transition-transform">
+                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.707 21.293a1 1 0 0 1-1.414 0l-1.586-1.586a1 1 0 0 1 0-1.414l5.586-5.586a1 1 0 0 1 1.414 0l1.586 1.586a1 1 0 0 1 0 1.414z"/><path d="m18 13-1.375-6.874a1 1 0 0 0-.746-.776L3.235 2.028a1 1 0 0 0-1.207 1.207L5.35 15.879a1 1 0 0 0 .776.746L13 18"/><path d="m2.3 2.3 7.286 7.286"/><circle cx="11" cy="11" r="2"/></svg>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-[#f8fafc] mb-3">Design & Identidade Visual</h3>
+                        <p class="text-sm text-zinc-400 leading-relaxed mb-5">
+                            Construção de marcas memoráveis, design systems, social media estratégico e interfaces UI/UX focadas em conversão B2B.
+                        </p>
+                    </div>
+                    <ul class="space-y-2 text-xs text-[#cbd5e1] border-t border-white/10 pt-4">
+                        <li class="flex items-center gap-2">
+                            <svg class="w-4 h-4 text-[#9333ea] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            <span>Branding & Manual da Marca</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="w-4 h-4 text-[#9333ea] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            <span>UI/UX Design para Web e Apps</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="w-4 h-4 text-[#9333ea] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            <span>Kits Visuais Corporativos</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Pilar 2: Edição de Vídeo & Motion para Retenção -->
+                <div class="group rounded-2xl bg-[#18181b] border border-white/10 hover:border-[#7c3aed] p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_12px_35px_rgba(124,58,237,0.18)] flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-[#7c3aed]/25 to-[#9333ea]/10 border border-[#7c3aed]/40 flex items-center justify-center text-[#9333ea] mb-6 group-hover:scale-110 transition-transform">
+                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18"/><path d="M3 7.5h4"/><path d="M3 12h18"/><path d="M3 16.5h4"/><path d="M17 3v18"/><path d="M17 7.5h4"/><path d="M17 16.5h4"/></svg>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-[#f8fafc] mb-3">Edição de Vídeo & Motion para Retenção</h3>
+                        <p class="text-sm text-zinc-400 leading-relaxed mb-5">
+                            Edição dinâmica com ritmo, sound design, legendas animadas e motion graphics pensados para prender atenção nos primeiros 3 segundos.
+                        </p>
+                    </div>
+                    <ul class="space-y-2 text-xs text-[#cbd5e1] border-t border-white/10 pt-4">
+                        <li class="flex items-center gap-2">
+                            <svg class="w-4 h-4 text-[#9333ea] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            <span>Reels, Shorts & TikTok B2B</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="w-4 h-4 text-[#9333ea] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            <span>Vídeos Institucionais & VSLs</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="w-4 h-4 text-[#9333ea] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            <span>Motion Graphics & Animação</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Pilar 3: Desenvolvimento de Sistemas Web/Mobile -->
+                <div class="group rounded-2xl bg-[#18181b] border border-white/10 hover:border-[#7c3aed] p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_12px_35px_rgba(124,58,237,0.18)] flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-[#7c3aed]/25 to-[#9333ea]/10 border border-[#7c3aed]/40 flex items-center justify-center text-[#9333ea] mb-6 group-hover:scale-110 transition-transform">
+                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-[#f8fafc] mb-3">Desenvolvimento de Sistemas Web/Mobile</h3>
+                        <p class="text-sm text-zinc-400 leading-relaxed mb-5">
+                            Plataformas web, painéis administrativos, SaaS, portais do cliente e aplicativos responsivos sob medida para a regra do seu negócio.
+                        </p>
+                    </div>
+                    <ul class="space-y-2 text-xs text-[#cbd5e1] border-t border-white/10 pt-4">
+                        <li class="flex items-center gap-2">
+                            <svg class="w-4 h-4 text-[#9333ea] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            <span>Sistemas Web & Dashboards</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="w-4 h-4 text-[#9333ea] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            <span>Aplicativos Mobile & PWAs</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="w-4 h-4 text-[#9333ea] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            <span>Landing Pages de Alta Conversão</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Pilar 4: Automação de Processos -->
+                <div class="group rounded-2xl bg-[#18181b] border border-white/10 hover:border-[#7c3aed] p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_12px_35px_rgba(124,58,237,0.18)] flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-[#7c3aed]/25 to-[#9333ea]/10 border border-[#7c3aed]/40 flex items-center justify-center text-[#9333ea] mb-6 group-hover:scale-110 transition-transform">
+                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></svg>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-[#f8fafc] mb-3">Automação de Processos</h3>
+                        <p class="text-sm text-zinc-400 leading-relaxed mb-5">
+                            Integração entre CRM, WhatsApp, ERPs e planilhas com fluxos inteligentes e IA para eliminar trabalho manual e acelerar vendas.
+                        </p>
+                    </div>
+                    <ul class="space-y-2 text-xs text-[#cbd5e1] border-t border-white/10 pt-4">
+                        <li class="flex items-center gap-2">
+                            <svg class="w-4 h-4 text-[#9333ea] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            <span>Integrações via API & Webhooks</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="w-4 h-4 text-[#9333ea] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            <span>Bots & Atendimento Inteligente</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="w-4 h-4 text-[#9333ea] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            <span>Automação Comercial & Financeira</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4) PROCESSO INTERATIVO ("DO CONCEITO À TELA") -->
+    <section id="processo" class="relative z-10 py-20 lg:py-28 px-4 sm:px-6 lg:px-8 border-t border-white/10">
+        <div class="max-w-7xl mx-auto">
+            <div class="max-w-3xl mx-auto text-center mb-14">
+                <span class="text-xs font-bold uppercase tracking-[0.22em] text-[#9333ea]">Metodologia VK STUDIO</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-[#f8fafc] mt-3 mb-4">
+                    Do Conceito à Tela: Nosso Processo
+                </h2>
+                <p class="text-zinc-400 text-base sm:text-lg">
+                    Um fluxo transparente e previsível para tirar sua ideia do papel com precisão estética e solidez técnica. Clique nas etapas para ver os entregáveis:
+                </p>
+            </div>
+
+            <!-- 4 Etapas Clicáveis -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8" id="process-steps">
+                <button type="button" data-step="0" class="step-btn text-left p-5 rounded-2xl bg-[#18181b] border-2 border-[#7c3aed] shadow-[0_0_25px_rgba(124,58,237,0.22)] transition-all cursor-pointer">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="step-num font-display font-extrabold text-sm px-3 py-1 rounded-lg bg-[#7c3aed] text-white">01</span>
+                        <svg class="step-icon w-5 h-5 text-[#9333ea]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+                    </div>
+                    <h3 class="font-display font-bold text-base text-[#f8fafc]">01. Diagnóstico & Conceito</h3>
+                    <p class="text-xs text-zinc-400 mt-1">Imersão no negócio, escopo e arquitetura.</p>
+                </button>
+
+                <button type="button" data-step="1" class="step-btn text-left p-5 rounded-2xl bg-[#18181b]/70 border border-white/10 hover:border-[#7c3aed]/50 transition-all cursor-pointer">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="step-num font-display font-extrabold text-sm px-3 py-1 rounded-lg bg-white/10 text-[#cbd5e1]">02</span>
+                        <svg class="step-icon w-5 h-5 text-zinc-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+                    </div>
+                    <h3 class="font-display font-bold text-base text-[#f8fafc]">02. Protótipo & Design</h3>
+                    <p class="text-xs text-zinc-400 mt-1">Direção visual, roteiros e protótipos UI/UX.</p>
+                </button>
+
+                <button type="button" data-step="2" class="step-btn text-left p-5 rounded-2xl bg-[#18181b]/70 border border-white/10 hover:border-[#7c3aed]/50 transition-all cursor-pointer">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="step-num font-display font-extrabold text-sm px-3 py-1 rounded-lg bg-white/10 text-[#cbd5e1]">03</span>
+                        <svg class="step-icon w-5 h-5 text-zinc-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>
+                    </div>
+                    <h3 class="font-display font-bold text-base text-[#f8fafc]">03. Produção & Código</h3>
+                    <p class="text-xs text-zinc-400 mt-1">Código limpo, edição e integrações API.</p>
+                </button>
+
+                <button type="button" data-step="3" class="step-btn text-left p-5 rounded-2xl bg-[#18181b]/70 border border-white/10 hover:border-[#7c3aed]/50 transition-all cursor-pointer">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="step-num font-display font-extrabold text-sm px-3 py-1 rounded-lg bg-white/10 text-[#cbd5e1]">04</span>
+                        <svg class="step-icon w-5 h-5 text-zinc-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+                    </div>
+                    <h3 class="font-display font-bold text-base text-[#f8fafc]">04. Entrega & Escala</h3>
+                    <p class="text-xs text-zinc-400 mt-1">Deploy, testes, treinamento e evolução.</p>
+                </button>
+            </div>
+
+            <!-- Painel Dinâmico de Detalhes da Etapa -->
+            <div id="process-detail-panel" class="rounded-2xl bg-gradient-to-r from-[#18181b] via-[#18181b] to-[#1f1829] border border-white/10 p-6 sm:p-8 lg:p-10 shadow-xl">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-8">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#7c3aed]/20 border border-[#7c3aed]/40 text-xs font-semibold text-[#c084fc] mb-4" id="step-badge">
+                            Etapa 01 • Alinhamento Estratégico
+                        </div>
+                        <h3 class="font-display font-bold text-2xl sm:text-3xl text-[#f8fafc] mb-4" id="step-title">
+                            01. Diagnóstico & Conceito
+                        </h3>
+                        <p class="text-[#cbd5e1]/85 text-base leading-relaxed mb-6" id="step-desc">
+                            Mapeamos os objetivos comerciais, gargalos operacionais e referências visuais da sua empresa. Definimos o cronograma exato, a arquitetura tecnológica ou criativa e os indicadores de sucesso antes de iniciar a execução.
+                        </p>
+                        <div class="flex flex-wrap gap-3" id="step-deliverables">
+                            <span class="px-3.5 py-1.5 rounded-lg bg-[#09090b] border border-white/10 text-xs font-medium text-[#cbd5e1]">✓ Briefing Técnico & Criativo</span>
+                            <span class="px-3.5 py-1.5 rounded-lg bg-[#09090b] border border-white/10 text-xs font-medium text-[#cbd5e1]">✓ Roadmap de Entregas</span>
+                            <span class="px-3.5 py-1.5 rounded-lg bg-[#09090b] border border-white/10 text-xs font-medium text-[#cbd5e1]">✓ Arquitetura de Solução</span>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-4 flex flex-col justify-center items-start lg:items-end border-t lg:border-t-0 lg:border-l border-white/10 pt-6 lg:pt-0 lg:pl-8">
+                        <p class="text-xs uppercase tracking-widest text-zinc-400 mb-1">Prazo Médio da Etapa</p>
+                        <p class="font-display font-extrabold text-3xl text-[#f8fafc] mb-4" id="step-duration">2 a 4 dias</p>
+                        <a href="#orcamento" class="inline-flex items-center gap-2 text-sm font-semibold text-[#9333ea] hover:text-[#c084fc] transition-colors">
+                            <span>Agendar diagnóstico gratuito</span>
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5) VITRINE DE CASES / PORTFÓLIO COM FILTRO -->
+    <section id="portfolio" class="relative z-10 py-20 lg:py-28 px-4 sm:px-6 lg:px-8 border-t border-white/10 bg-[#18181b]/40">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-[0.22em] text-[#9333ea]">Portfólio & Resultados</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-[#f8fafc] mt-3">
+                        Projetos que unem estética e performance
+                    </h2>
+                </div>
+
+                <!-- Filtros Funcionais por Categoria -->
+                <div class="flex flex-wrap items-center gap-2 bg-[#09090b] p-1.5 rounded-xl border border-white/10" id="portfolio-filters">
+                    <button type="button" data-filter="todos" class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-gradient-to-r from-[#7c3aed] to-[#9333ea] text-white transition-all cursor-pointer">
+                        Todos
+                    </button>
+                    <button type="button" data-filter="design-video" class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-zinc-400 hover:text-white transition-all cursor-pointer">
+                        Design & Vídeo
+                    </button>
+                    <button type="button" data-filter="sistemas-automacao" class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-zinc-400 hover:text-white transition-all cursor-pointer">
+                        Sistemas & Automação
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grid de Cases -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="portfolio-grid">
+                <!-- Case 1 -->
+                <article data-category="sistemas-automacao" class="portfolio-card group rounded-2xl bg-[#18181b] border border-white/10 hover:border-[#7c3aed] overflow-hidden transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-48 bg-gradient-to-br from-[#1f182d] via-[#121216] to-[#09090b] p-6 flex flex-col justify-between border-b border-white/10 overflow-hidden">
+                            <div class="flex items-center justify-between">
+                                <span class="px-3 py-1 rounded-full bg-[#7c3aed]/20 border border-[#7c3aed]/40 text-[11px] font-semibold text-[#c084fc]">Sistemas & Automação</span>
+                                <svg class="w-5 h-5 text-[#cbd5e1]/60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg>
+                            </div>
+                            <div class="font-mono text-xs text-zinc-400 bg-black/60 backdrop-blur-md p-3 rounded-xl border border-white/10">
+                                <span class="text-[#9333ea]">POST</span> /api/v1/leads/sync → <span class="text-emerald-400">200 OK (42ms)</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-display font-bold text-xl text-[#f8fafc] mb-2 group-hover:text-[#9333ea] transition-colors">
+                                CRM & Automação Comercial Imobiliária
+                            </h3>
+                            <p class="text-sm text-zinc-400 leading-relaxed mb-5">
+                                Sistema web customizado integrado ao WhatsApp Business para distribuição automática de leads, qualificação e dashboard financeiro em tempo real.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6">
+                        <div class="p-3.5 rounded-xl bg-[#09090b] border border-white/10 flex items-center justify-between">
+                            <span class="text-xs text-zinc-400">Impacto Mensurado</span>
+                            <span class="text-xs font-bold text-emerald-400">-70% tempo de resposta</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Case 2 -->
+                <article data-category="design-video" class="portfolio-card group rounded-2xl bg-[#18181b] border border-white/10 hover:border-[#7c3aed] overflow-hidden transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-48 bg-gradient-to-br from-[#27173a] via-[#18181b] to-[#09090b] p-6 flex flex-col justify-between border-b border-white/10 overflow-hidden">
+                            <div class="flex items-center justify-between">
+                                <span class="px-3 py-1 rounded-full bg-[#9333ea]/20 border border-[#9333ea]/40 text-[11px] font-semibold text-[#e9d5ff]">Design & Vídeo</span>
+                                <svg class="w-5 h-5 text-[#cbd5e1]/60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                            </div>
+                            <div class="flex items-center gap-3 bg-black/60 backdrop-blur-md p-3 rounded-xl border border-white/10">
+                                <div class="w-8 h-8 rounded-lg bg-[#9333ea] flex items-center justify-center text-white shrink-0">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18"/><path d="M17 3v18"/></svg>
+                                </div>
+                                <div class="flex-1">
+                                    <div class="h-1.5 w-full bg-zinc-800 rounded-full overflow-hidden">
+                                        <div class="w-4/5 h-full bg-gradient-to-r from-[#7c3aed] to-[#f8fafc]"></div>
+                                    </div>
+                                    <p class="text-[10px] text-zinc-400 mt-1">Retenção média: 78% até o CTA final</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-display font-bold text-xl text-[#f8fafc] mb-2 group-hover:text-[#9333ea] transition-colors">
+                                Rebranding & Série de Reels — Clínica Prime
+                            </h3>
+                            <p class="text-sm text-zinc-400 leading-relaxed mb-5">
+                                Nova identidade visual minimalista e pacote mensal de 16 vídeos curtos com edição dinâmica, legendas cinéticas e identidade sonora própria.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6">
+                        <div class="p-3.5 rounded-xl bg-[#09090b] border border-white/10 flex items-center justify-between">
+                            <span class="text-xs text-zinc-400">Impacto Mensurado</span>
+                            <span class="text-xs font-bold text-[#c084fc]">+240% alcance orgânico</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Case 3 -->
+                <article data-category="sistemas-automacao" class="portfolio-card group rounded-2xl bg-[#18181b] border border-white/10 hover:border-[#7c3aed] overflow-hidden transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-48 bg-gradient-to-br from-[#181824] via-[#121216] to-[#09090b] p-6 flex flex-col justify-between border-b border-white/10 overflow-hidden">
+                            <div class="flex items-center justify-between">
+                                <span class="px-3 py-1 rounded-full bg-[#7c3aed]/20 border border-[#7c3aed]/40 text-[11px] font-semibold text-[#c084fc]">Sistemas & Automação</span>
+                                <svg class="w-5 h-5 text-[#cbd5e1]/60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2 bg-black/60 backdrop-blur-md p-3 rounded-xl border border-white/10">
+                                <div>
+                                    <p class="text-[10px] text-zinc-400">Pedidos/Dia</p>
+                                    <p class="text-sm font-bold text-white">1.420</p>
+                                </div>
+                                <div>
+                                    <p class="text-[10px] text-zinc-400">Erros Manuais</p>
+                                    <p class="text-sm font-bold text-emerald-400">0.0%</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-display font-bold text-xl text-[#f8fafc] mb-2 group-hover:text-[#9333ea] transition-colors">
+                                Portal B2B & Gestão de Pedidos Logísticos
+                            </h3>
+                            <p class="text-sm text-zinc-400 leading-relaxed mb-5">
+                                Plataforma web com UI/UX limpa para distribuidora regional, automatizando faturamento, emissão de notas e rastreamento para clientes.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6">
+                        <div class="p-3.5 rounded-xl bg-[#09090b] border border-white/10 flex items-center justify-between">
+                            <span class="text-xs text-zinc-400">Impacto Mensurado</span>
+                            <span class="text-xs font-bold text-emerald-400">+38% ticket médio B2B</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Case 4 -->
+                <article data-category="design-video" class="portfolio-card group rounded-2xl bg-[#18181b] border border-white/10 hover:border-[#7c3aed] overflow-hidden transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-48 bg-gradient-to-br from-[#231934] via-[#121216] to-[#09090b] p-6 flex flex-col justify-between border-b border-white/10 overflow-hidden">
+                            <div class="flex items-center justify-between">
+                                <span class="px-3 py-1 rounded-full bg-[#9333ea]/20 border border-[#9333ea]/40 text-[11px] font-semibold text-[#e9d5ff]">Design & Vídeo</span>
+                                <svg class="w-5 h-5 text-[#cbd5e1]/60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>
+                            </div>
+                            <div class="flex items-center justify-between bg-black/60 backdrop-blur-md p-3 rounded-xl border border-white/10">
+                                <span class="text-xs font-semibold text-[#f8fafc]">Design System + VSL Launch</span>
+                                <span class="text-xs font-mono text-[#9333ea]">4K 60fps</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-display font-bold text-xl text-[#f8fafc] mb-2 group-hover:text-[#9333ea] transition-colors">
+                                Identidade & Vídeo Manifesto — Fintech Nova
+                            </h3>
+                            <p class="text-sm text-zinc-400 leading-relaxed mb-5">
+                                Criação do sistema visual completo, UI kit do aplicativo e vídeo institucional em motion graphics para rodada de captação e lançamento.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6">
+                        <div class="p-3.5 rounded-xl bg-[#09090b] border border-white/10 flex items-center justify-between">
+                            <span class="text-xs text-zinc-400">Impacto Mensurado</span>
+                            <span class="text-xs font-bold text-[#c084fc]">+62% conversão na LP</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Case 5 -->
+                <article data-category="sistemas-automacao" class="portfolio-card group rounded-2xl bg-[#18181b] border border-white/10 hover:border-[#7c3aed] overflow-hidden transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-48 bg-gradient-to-br from-[#1b1626] via-[#121216] to-[#09090b] p-6 flex flex-col justify-between border-b border-white/10 overflow-hidden">
+                            <div class="flex items-center justify-between">
+                                <span class="px-3 py-1 rounded-full bg-[#7c3aed]/20 border border-[#7c3aed]/40 text-[11px] font-semibold text-[#c084fc]">Sistemas & Automação</span>
+                                <svg class="w-5 h-5 text-[#cbd5e1]/60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>
+                            </div>
+                            <div class="font-mono text-xs text-zinc-300 bg-black/60 backdrop-blur-md p-3 rounded-xl border border-white/10">
+                                Fluxo IA: Triagem → Agenda → Cobrança PIX
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-display font-bold text-xl text-[#f8fafc] mb-2 group-hover:text-[#9333ea] transition-colors">
+                                Agendamento Inteligente & Cobrança Automatizada
+                            </h3>
+                            <p class="text-sm text-zinc-400 leading-relaxed mb-5">
+                                Automação ponta a ponta para rede de clínicas e escritórios, reduzindo faltas com lembretes inteligentes e baixa automática de pagamentos.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6">
+                        <div class="p-3.5 rounded-xl bg-[#09090b] border border-white/10 flex items-center justify-between">
+                            <span class="text-xs text-zinc-400">Impacto Mensurado</span>
+                            <span class="text-xs font-bold text-emerald-400">-48% taxa de no-show</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Case 6 -->
+                <article data-category="design-video" class="portfolio-card group rounded-2xl bg-[#18181b] border border-white/10 hover:border-[#7c3aed] overflow-hidden transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-48 bg-gradient-to-br from-[#261638] via-[#121216] to-[#09090b] p-6 flex flex-col justify-between border-b border-white/10 overflow-hidden">
+                            <div class="flex items-center justify-between">
+                                <span class="px-3 py-1 rounded-full bg-[#9333ea]/20 border border-[#9333ea]/40 text-[11px] font-semibold text-[#e9d5ff]">Design & Vídeo</span>
+                                <svg class="w-5 h-5 text-[#cbd5e1]/60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+                            </div>
+                            <div class="flex items-center justify-between bg-black/60 backdrop-blur-md p-3 rounded-xl border border-white/10">
+                                <span class="text-xs text-zinc-300">Criativos de Tráfego Pago</span>
+                                <span class="text-xs font-bold text-emerald-400">ROAS 4.8x</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-display font-bold text-xl text-[#f8fafc] mb-2 group-hover:text-[#9333ea] transition-colors">
+                                Pacote de Criativos & Anúncios de Alta Retenção
+                            </h3>
+                            <p class="text-sm text-zinc-400 leading-relaxed mb-5">
+                                Produção de criativos estáticos e vídeos dinâmicos com ganchos visuais testados para campanhas de Meta Ads e YouTube Ads.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6">
+                        <div class="p-3.5 rounded-xl bg-[#09090b] border border-white/10 flex items-center justify-between">
+                            <span class="text-xs text-zinc-400">Impacto Mensurado</span>
+                            <span class="text-xs font-bold text-[#c084fc]">-34% custo por lead</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6) PACOTES COMERCIAIS -->
+    <section id="pacotes" class="relative z-10 py-20 lg:py-28 px-4 sm:px-6 lg:px-8 border-t border-white/10">
+        <div class="max-w-7xl mx-auto">
+            <div class="max-w-3xl mx-auto text-center mb-16">
+                <span class="text-xs font-bold uppercase tracking-[0.22em] text-[#9333ea]">Formatos de Contratação</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-[#f8fafc] mt-3 mb-4">
+                    Pacotes Comerciais Sob Medida
+                </h2>
+                <p class="text-zinc-400 text-base sm:text-lg">
+                    Selecione o pacote ideal para a sua empresa. Ao clicar em <strong class="text-[#f8fafc]">Selecionar Pacote</strong>, levamos você ao simulador com o escopo já pré-marcado.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+                <!-- Pacote 1: Presença & Vídeo -->
+                <div class="rounded-2xl bg-[#18181b] border border-white/10 p-7 sm:p-8 flex flex-col justify-between hover:border-[#7c3aed]/60 transition-all">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold uppercase tracking-wider text-[#cbd5e1] bg-white/10 px-3 py-1 rounded-full">Recorrente</span>
+                            <svg class="w-5 h-5 text-[#9333ea]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg>
+                        </div>
+                        <h3 class="font-display font-extrabold text-2xl text-[#f8fafc] mb-2">Presença & Vídeo</h3>
+                        <p class="text-sm text-zinc-400 mb-6">
+                            Ideal para empresas que desejam autoridade visual constante e vídeos com alta retenção nas redes e campanhas.
+                        </p>
+                        <ul class="space-y-3.5 text-sm text-[#cbd5e1] border-t border-white/10 pt-6 mb-8">
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-[#9333ea] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                                <span>Design estratégico para feed, stories e anúncios</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-[#9333ea] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                                <span>Edição de vídeos curtos (Reels/Shorts) com motion e legendas dinâmicas</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-[#9333ea] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                                <span>Padronização estética alinhada à identidade da marca</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-[#9333ea] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                                <span>Entregas semanais organizadas e previsíveis</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <button type="button" data-select-package="Presença & Vídeo" class="select-package-btn w-full py-3.5 px-5 rounded-xl bg-[#09090b] hover:bg-[#7c3aed] text-[#f8fafc] border border-white/15 hover:border-[#7c3aed] font-semibold text-sm transition-all flex items-center justify-center gap-2 cursor-pointer">
+                        <span>Selecionar Pacote</span>
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                    </button>
+                </div>
+
+                <!-- Pacote 2: Projeto Full-Stack (Destaque) -->
+                <div class="relative rounded-2xl bg-gradient-to-b from-[#21192e] via-[#18181b] to-[#18181b] border-2 border-[#7c3aed] p-7 sm:p-8 flex flex-col justify-between shadow-[0_0_45px_rgba(124,58,237,0.22)]">
+                    <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-[#7c3aed] to-[#9333ea] text-white text-xs font-bold uppercase tracking-wider shadow-lg">
+                        Mais Completo • 360°
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between mb-4 mt-1">
+                            <span class="text-xs font-bold uppercase tracking-wider text-[#c084fc] bg-[#7c3aed]/20 px-3 py-1 rounded-full">Escala Total</span>
+                            <svg class="w-5 h-5 text-[#9333ea]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg>
+                        </div>
+                        <h3 class="font-display font-extrabold text-2xl text-[#f8fafc] mb-2">Projeto Full-Stack</h3>
+                        <p class="text-sm text-zinc-300 mb-6">
+                            A experiência completa VK STUDIO: identidade visual, UI/UX, desenvolvimento do sistema web/mobile e automações integradas.
+                        </p>
+                        <ul class="space-y-3.5 text-sm text-[#f8fafc] border-t border-white/15 pt-6 mb-8">
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-[#9333ea] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                                <span>Branding, Design System e Prototipação UI/UX completa</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-[#9333ea] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                                <span>Desenvolvimento de Sistema Web, SaaS ou Aplicativo</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-[#9333ea] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                                <span>Automações comerciais e integrações via API/WhatsApp</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-[#9333ea] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                                <span>Vídeo de apresentação/lançamento e suporte dedicado</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <button type="button" data-select-package="Projeto Full-Stack" class="select-package-btn w-full py-4 px-5 rounded-xl bg-gradient-to-r from-[#7c3aed] to-[#9333ea] hover:from-[#6d28d9] hover:to-[#7e22ce] text-white font-semibold text-sm shadow-[0_0_25px_rgba(124,58,237,0.45)] transition-all flex items-center justify-center gap-2 cursor-pointer">
+                        <span>Selecionar Pacote</span>
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                    </button>
+                </div>
+
+                <!-- Pacote 3: Sistemas & Automação -->
+                <div class="rounded-2xl bg-[#18181b] border border-white/10 p-7 sm:p-8 flex flex-col justify-between hover:border-[#7c3aed]/60 transition-all">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold uppercase tracking-wider text-[#cbd5e1] bg-white/10 px-3 py-1 rounded-full">Sob Demanda</span>
+                            <svg class="w-5 h-5 text-[#9333ea]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg>
+                        </div>
+                        <h3 class="font-display font-extrabold text-2xl text-[#f8fafc] mb-2">Sistemas & Automação</h3>
+                        <p class="text-sm text-zinc-400 mb-6">
+                            Focado em eficiência operacional, desenvolvimento de plataformas internas, dashboards e eliminação de tarefas manuais.
+                        </p>
+                        <ul class="space-y-3.5 text-sm text-[#cbd5e1] border-t border-white/10 pt-6 mb-8">
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-[#9333ea] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                                <span>Sistemas web sob medida e painéis administrativos</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-[#9333ea] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                                <span>Integração entre CRM, ERP, WhatsApp e gateways</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-[#9333ea] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                                <span>Fluxos automatizados com IA e relatórios em tempo real</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-[#9333ea] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                                <span>Documentação técnica e acompanhamento pós-deploy</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <button type="button" data-select-package="Sistemas & Automação" class="select-package-btn w-full py-3.5 px-5 rounded-xl bg-[#09090b] hover:bg-[#7c3aed] text-[#f8fafc] border border-white/15 hover:border-[#7c3aed] font-semibold text-sm transition-all flex items-center justify-center gap-2 cursor-pointer">
+                        <span>Selecionar Pacote</span>
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7) SIMULADOR / FORMULÁRIO DE ORÇAMENTO B2B INTERATIVO -->
+    <section id="orcamento" class="relative z-10 py-20 lg:py-28 px-4 sm:px-6 lg:px-8 border-t border-white/10 bg-[#18181b]/50">
+        <div class="max-w-6xl mx-auto">
+            <div class="rounded-3xl bg-[#18181b] border border-white/15 p-6 sm:p-10 lg:p-12 shadow-2xl relative overflow-hidden">
+                <div class="absolute -top-24 -right-24 w-72 h-72 bg-[#7c3aed]/20 rounded-full blur-[90px] pointer-events-none" aria-hidden="true"></div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 relative z-10">
+                    <!-- Coluna Esquerda -->
+                    <div class="lg:col-span-5 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-[0.22em] text-[#9333ea]">Simulador de Orçamento B2B</span>
+                            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-[#f8fafc] mt-3 mb-4">
+                                Vamos tirar seu projeto do papel?
+                            </h2>
+                            <p class="text-zinc-400 text-sm sm:text-base leading-relaxed mb-8">
+                                Marque os serviços desejados, escolha o prazo ideal e preencha os dados da sua empresa para receber uma proposta comercial da <strong class="text-[#f8fafc]">VK STUDIO</strong>.
+                            </p>
+
+                            <div class="space-y-4">
+                                <div class="flex items-center gap-3.5 p-3.5 rounded-xl bg-[#09090b] border border-white/10">
+                                    <div class="w-10 h-10 rounded-lg bg-[#7c3aed]/20 flex items-center justify-center text-[#9333ea] shrink-0">
+                                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-semibold text-[#f8fafc]">Retorno Rápido</p>
+                                        <p class="text-xs text-zinc-400">Diagnóstico inicial em até 24h úteis</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center gap-3.5 p-3.5 rounded-xl bg-[#09090b] border border-white/10">
+                                    <div class="w-10 h-10 rounded-lg bg-[#7c3aed]/20 flex items-center justify-center text-[#9333ea] shrink-0">
+                                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-semibold text-[#f8fafc]">Sigilo & Contrato B2B</p>
+                                        <p class="text-xs text-zinc-400">Escopo claro, prazos e propriedade intelectual</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-8 mt-8 border-t border-white/10">
+                            <p class="text-xs text-zinc-400 mb-2">Atendimento direto com nossos especialistas:</p>
+                            <a href="https://wa.me/5581999999999?text=Ol%C3%A1%2C%20VK%20STUDIO!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20para%20minha%20empresa." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-semibold text-[#cbd5e1] hover:text-[#9333ea] transition-colors">
+                                <svg class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+                                <span>Chamar no WhatsApp Comercial</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Coluna Direita: Formulário Interativo -->
+                    <div class="lg:col-span-7">
+                        <form id="quote-form" class="space-y-5 bg-[#09090b]/80 p-6 sm:p-8 rounded-2xl border border-white/10">
+                            <!-- Seleção Múltipla de Serviços -->
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-[#cbd5e1] mb-3">
+                                    1. Selecione os serviços desejados (múltipla escolha) *
+                                </label>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="service-selector">
+                                    <button type="button" data-service="Design & Identidade Visual" class="service-pill active-pill text-left px-4 py-3 rounded-xl border-2 border-[#7c3aed] bg-[#7c3aed]/15 text-xs sm:text-sm font-semibold text-[#f8fafc] flex items-center justify-between transition-all cursor-pointer">
+                                        <span>Design & Identidade</span>
+                                        <span class="pill-indicator text-[#9333ea] font-bold">✓</span>
+                                    </button>
+                                    <button type="button" data-service="Edição de Vídeo & Motion" class="service-pill text-left px-4 py-3 rounded-xl border border-white/10 bg-[#18181b] text-xs sm:text-sm font-medium text-zinc-300 hover:border-[#7c3aed]/50 flex items-center justify-between transition-all cursor-pointer">
+                                        <span>Edição de Vídeo & Motion</span>
+                                        <span class="pill-indicator text-zinc-500 font-bold">+</span>
+                                    </button>
+                                    <button type="button" data-service="Desenvolvimento de Sistemas" class="service-pill text-left px-4 py-3 rounded-xl border border-white/10 bg-[#18181b] text-xs sm:text-sm font-medium text-zinc-300 hover:border-[#7c3aed]/50 flex items-center justify-between transition-all cursor-pointer">
+                                        <span>Sistemas Web / Mobile</span>
+                                        <span class="pill-indicator text-zinc-500 font-bold">+</span>
+                                    </button>
+                                    <button type="button" data-service="Automação de Processos" class="service-pill text-left px-4 py-3 rounded-xl border border-white/10 bg-[#18181b] text-xs sm:text-sm font-medium text-zinc-300 hover:border-[#7c3aed]/50 flex items-center justify-between transition-all cursor-pointer">
+                                        <span>Automação & Integrações</span>
+                                        <span class="pill-indicator text-zinc-500 font-bold">+</span>
+                                    </button>
+                                </div>
+                                <input type="hidden" id="selected-services" value="Design & Identidade Visual">
+                            </div>
+
+                            <!-- Campos de Empresa e Contato -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="client-name" class="block text-xs font-semibold text-zinc-300 mb-1.5">Seu Nome *</label>
+                                    <input type="text" id="client-name" required placeholder="Ex: Kauã Silva" class="w-full px-4 py-3 rounded-xl bg-[#18181b] border border-white/10 focus:border-[#7c3aed] focus:outline-none text-sm text-[#f8fafc] placeholder-zinc-500 transition-colors">
+                                </div>
+                                <div>
+                                    <label for="company-name" class="block text-xs font-semibold text-zinc-300 mb-1.5">Nome da Empresa *</label>
+                                    <input type="text" id="company-name" required placeholder="Ex: Grupo Horizonte" class="w-full px-4 py-3 rounded-xl bg-[#18181b] border border-white/10 focus:border-[#7c3aed] focus:outline-none text-sm text-[#f8fafc] placeholder-zinc-500 transition-colors">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="client-whatsapp" class="block text-xs font-semibold text-zinc-300 mb-1.5">WhatsApp Comercial *</label>
+                                    <input type="tel" id="client-whatsapp" required placeholder="(81) 99999-9999" class="w-full px-4 py-3 rounded-xl bg-[#18181b] border border-white/10 focus:border-[#7c3aed] focus:outline-none text-sm text-[#f8fafc] placeholder-zinc-500 transition-colors">
+                                </div>
+                                <div>
+                                    <label for="project-urgency" class="block text-xs font-semibold text-zinc-300 mb-1.5">Prazo Desejado</label>
+                                    <select id="project-urgency" class="w-full px-4 py-3 rounded-xl bg-[#18181b] border border-white/10 focus:border-[#7c3aed] focus:outline-none text-sm text-[#f8fafc] transition-colors">
+                                        <option value="Imediato (próximos 7 dias)">Imediato (próximos 7 dias)</option>
+                                        <option value="Curto prazo (15 a 30 dias)">Curto prazo (15 a 30 dias)</option>
+                                        <option value="Planejamento (1 a 3 meses)">Planejamento (1 a 3 meses)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="project-details" class="block text-xs font-semibold text-zinc-300 mb-1.5">Briefing / Detalhes do Projeto *</label>
+                                <textarea id="project-details" rows="3" required placeholder="Descreva o que sua empresa precisa criar, editar ou automatizar..." class="w-full px-4 py-3 rounded-xl bg-[#18181b] border border-white/10 focus:border-[#7c3aed] focus:outline-none text-sm text-[#f8fafc] placeholder-zinc-500 transition-colors resize-none"></textarea>
+                            </div>
+
+                            <!-- Ações -->
+                            <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                                <button type="submit" class="flex-1 py-3.5 px-6 rounded-xl bg-gradient-to-r from-[#7c3aed] to-[#9333ea] hover:from-[#6d28d9] hover:to-[#7e22ce] text-white font-semibold text-sm shadow-[0_0_25px_rgba(124,58,237,0.4)] transition-all flex items-center justify-center gap-2 cursor-pointer">
+                                    <span>Solicitar Proposta</span>
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                                </button>
+                                <button type="button" id="send-whatsapp-btn" class="py-3.5 px-5 rounded-xl bg-[#18181b] hover:bg-emerald-600/20 text-[#f8fafc] border border-emerald-500/40 hover:border-emerald-400 font-semibold text-sm transition-all flex items-center justify-center gap-2 cursor-pointer">
+                                    <svg class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+                                    <span>Enviar no WhatsApp</span>
+                                </button>
+                            </div>
+
+                            <!-- Alerta de Validação -->
+                            <div id="form-error" class="hidden p-3.5 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-200 text-xs">
+                                Selecione ao menos um serviço e preencha os campos obrigatórios (*).
+                            </div>
+
+                            <!-- Mensagem de Confirmação Visual -->
+                            <div id="form-feedback" class="hidden p-4 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-sm flex items-start gap-3">
+                                <svg class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                                <div>
+                                    <p class="font-semibold text-white">Briefing recebido pela VK STUDIO!</p>
+                                    <p class="text-xs text-emerald-200/90 mt-1" id="feedback-summary"></p>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8) RODAPÉ INSTITUCIONAL -->
+    <footer class="relative z-10 border-t border-white/10 bg-[#09090b] pt-16 pb-10 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+                <!-- Identidade -->
+                <div class="lg:col-span-5">
+                    <a href="#" class="flex items-center gap-3.5 mb-4">
+                        <svg viewBox="0 0 100 100" class="w-11 h-11 drop-shadow-[0_0_12px_rgba(124,58,237,0.45)]" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="50" cy="50" r="47" fill="#09090b"/>
+                            <circle cx="50" cy="50" r="45" stroke="#7c3aed" stroke-width="2.5"/>
+                            <circle cx="50" cy="50" r="39.5" stroke="#9333ea" stroke-width="1.5" stroke-opacity="0.85"/>
+                            <path d="M25 34H34.5L43 55.5L51.5 34H60.5L46.8 67H39.2L25 34Z" fill="#f8fafc"/>
+                            <path d="M55.5 34H64V48.5L76.5 34H86.5L71.8 50L87 67H76.5L64 52.8V67H55.5V34Z" fill="#9333ea"/>
+                        </svg>
+                        <div>
+                            <span class="font-display font-extrabold text-xl tracking-wide flex items-center gap-1.5">
+                                <span><span class="text-[#f8fafc]">V</span><span class="text-[#9333ea]">K</span></span>
+                                <span class="text-[#cbd5e1] font-semibold text-sm tracking-[0.24em]">STUDIO</span>
+                            </span>
+                            <p class="text-[10px] uppercase tracking-[0.2em] text-zinc-400">Do conceito à tela</p>
+                        </div>
+                    </a>
+                    <p class="text-sm text-zinc-400 leading-relaxed max-w-sm mb-6">
+                        Estúdio criativo e tecnológico especializado em Design Estratégico, Edição de Vídeo para Retenção, Desenvolvimento de Sistemas e Automação de Processos para empresas.
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram @vkstudio" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#18181b] border border-white/10 hover:border-[#7c3aed] text-xs font-semibold text-[#cbd5e1] hover:text-white transition-all">
+                            <svg class="w-4 h-4 text-[#9333ea]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                            <span>@vkstudio</span>
+                        </a>
+                        <a href="#orcamento" aria-label="Solicitar Orçamento" class="px-4 py-2 rounded-xl bg-[#18181b] border border-white/10 hover:border-[#7c3aed] text-xs font-semibold text-[#cbd5e1] hover:text-white transition-all">
+                            vkstudio.contatobr@gmail.com
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Links Rápidos -->
+                <div class="lg:col-span-3">
+                    <h4 class="font-display font-bold text-sm uppercase tracking-wider text-[#f8fafc] mb-4">Links Rápidos</h4>
+                    <ul class="space-y-2.5 text-sm text-zinc-400">
+                        <li><a href="#servicos" class="hover:text-[#9333ea] transition-colors">Pilares de Serviços</a></li>
+                        <li><a href="#processo" class="hover:text-[#9333ea] transition-colors">Processo: Do Conceito à Tela</a></li>
+                        <li><a href="#portfolio" class="hover:text-[#9333ea] transition-colors">Portfólio & Cases</a></li>
+                        <li><a href="#pacotes" class="hover:text-[#9333ea] transition-colors">Pacotes Comerciais</a></li>
+                        <li><a href="#orcamento" class="hover:text-[#9333ea] transition-colors">Simulador de Orçamento</a></li>
+                    </ul>
+                </div>
+
+                <!-- Resumo dos Serviços -->
+                <div class="lg:col-span-4">
+                    <h4 class="font-display font-bold text-sm uppercase tracking-wider text-[#f8fafc] mb-4">Resumo dos Serviços</h4>
+                    <ul class="space-y-2.5 text-sm text-zinc-400">
+                        <li>Design & Identidade Visual Corporativa</li>
+                        <li>Edição de Vídeo & Motion para Retenção</li>
+                        <li>Desenvolvimento de Sistemas Web & Mobile</li>
+                        <li>Automação de Processos & Integrações API</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+                <p>© 2026 VK STUDIO. Todos os direitos reservados.</p>
+                <p class="text-zinc-400">Design, Vídeo, Sistemas & Automação • <span class="text-[#9333ea] font-medium">Do conceito à tela</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT PURO PARA INTERATIVIDADE -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Menu Mobile
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+
+                mobileLinks.forEach(link => {
+                    link.addEventListener('click', () => {
+                        mobileMenu.classList.add('hidden');
+                    });
+                });
+            }
+
+            // 2. Mockup Interativo na Hero Section (3 Abas)
+            const mockupTabs = document.querySelectorAll('.mockup-tab');
+            const mockupContent = document.getElementById('hero-mockup-content');
+
+            const mockupData = {
+                design: `
+                    <div class="p-4 rounded-xl bg-[#09090b]/90 border border-white/10">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-[#7c3aed]/20 border border-[#7c3aed]/50 flex items-center justify-center text-[#9333ea]">
+                                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-bold text-[#f8fafc]">Identidade & Design System</p>
+                                    <p class="text-xs text-zinc-400">Componentes escaláveis + UI/UX</p>
+                                </div>
+                            </div>
+                            <span class="text-[11px] font-semibold text-[#cbd5e1] bg-white/10 px-2.5 py-1 rounded-md">Figma / Web</span>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2 pt-2">
+                            <div class="h-12 rounded-lg bg-gradient-to-br from-[#7c3aed] to-[#9333ea] flex items-end p-1.5">
+                                <span class="text-[9px] font-mono text-white/90">#7C3AED</span>
+                            </div>
+                            <div class="h-12 rounded-lg bg-gradient-to-br from-[#f8fafc] to-[#cbd5e1] flex items-end p-1.5">
+                                <span class="text-[9px] font-mono text-zinc-900 font-bold">#CBD5E1</span>
+                            </div>
+                            <div class="h-12 rounded-lg bg-[#18181b] border border-white/15 flex items-end p-1.5">
+                                <span class="text-[9px] font-mono text-zinc-300">#09090B</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-[#09090b]/90 border border-[#7c3aed]/40 flex items-center justify-between">
+                        <div>
+                            <p class="text-xs text-zinc-400">Taxa de Conversão Visual</p>
+                            <p class="font-display font-bold text-lg text-[#f8fafc] mt-0.5">+148% em Campanhas B2B</p>
+                        </div>
+                        <div class="w-11 h-11 rounded-full border-2 border-[#9333ea] flex items-center justify-center text-xs font-bold text-[#f8fafc] shadow-[0_0_15px_rgba(147,51,234,0.4)]">
+                            98%
+                        </div>
+                    </div>
+                `,
+                video: `
+                    <div class="p-4 rounded-xl bg-[#09090b]/90 border border-white/10">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-[#9333ea]/20 border border-[#9333ea]/50 flex items-center justify-center text-[#c084fc]">
+                                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18"/><path d="M17 3v18"/></svg>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-bold text-[#f8fafc]">Timeline & Motion Retention</p>
+                                    <p class="text-xs text-zinc-400">Cortes dinâmicos + Sound Design</p>
+                                </div>
+                            </div>
+                            <span class="text-[11px] font-semibold text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-md">Render 4K</span>
+                        </div>
+                        <div class="space-y-2 pt-1">
+                            <div class="h-3 rounded bg-[#7c3aed]/40 border border-[#7c3aed] w-full flex items-center px-2">
+                                <span class="text-[8px] font-mono text-white">V2 // MOTION_GRAPHICS_OVERLAY</span>
+                            </div>
+                            <div class="h-3 rounded bg-white/15 border border-white/20 w-5/6 flex items-center px-2">
+                                <span class="text-[8px] font-mono text-[#cbd5e1]">V1 // MAIN_CAMERA_GRADE</span>
+                            </div>
+                            <div class="h-3 rounded bg-emerald-500/20 border border-emerald-500/40 w-11/12 flex items-center px-2">
+                                <span class="text-[8px] font-mono text-emerald-300">A1 // SFX_MASTER_MIX</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-[#09090b]/90 border border-[#7c3aed]/40 flex items-center justify-between">
+                        <div>
+                            <p class="text-xs text-zinc-400">Retenção nos 3s Iniciais</p>
+                            <p class="font-display font-bold text-lg text-[#f8fafc] mt-0.5">82.4% de Atenção Retida</p>
+                        </div>
+                        <div class="w-11 h-11 rounded-full border-2 border-[#cbd5e1] flex items-center justify-center text-xs font-bold text-[#f8fafc]">
+                            3.2x
+                        </div>
+                    </div>
+                `,
+                sistemas: `
+                    <div class="p-4 rounded-xl bg-[#09090b]/90 border border-white/10">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-[#7c3aed] flex items-center justify-center text-white">
+                                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-bold text-[#f8fafc]">Automação & Sistemas Web</p>
+                                    <p class="text-xs text-zinc-400">CRM + WhatsApp + ERP em tempo real</p>
+                                </div>
+                            </div>
+                            <span class="text-[11px] font-semibold text-[#c084fc] bg-[#7c3aed]/20 px-2.5 py-1 rounded-md">Online</span>
+                        </div>
+                        <div class="p-2.5 rounded-lg bg-black border border-white/10 font-mono text-[11px] text-zinc-300 space-y-1">
+                            <p><span class="text-[#9333ea]">→</span> Webhook recebido: Novo Lead B2B</p>
+                            <p><span class="text-emerald-400">✓</span> Qualificação IA concluída (0.3s)</p>
+                            <p><span class="text-[#cbd5e1]">✓</span> Card criado no Pipeline Comercial</p>
+                        </div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-[#09090b]/90 border border-[#7c3aed]/40 flex items-center justify-between">
+                        <div>
+                            <p class="text-xs text-zinc-400">Economia Operacional</p>
+                            <p class="font-display font-bold text-lg text-[#f8fafc] mt-0.5">-65% Horas Manuais/Mês</p>
+                        </div>
+                        <div class="w-11 h-11 rounded-full border-2 border-emerald-400 flex items-center justify-center text-xs font-bold text-emerald-300">
+                            99.9%
+                        </div>
+                    </div>
+                `
+            };
+
+            mockupTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    mockupTabs.forEach(t => {
+                        t.classList.remove('bg-gradient-to-r', 'from-[#7c3aed]', 'to-[#9333ea]', 'text-white');
+                        t.classList.add('text-zinc-400');
+                    });
+                    tab.classList.add('bg-gradient-to-r', 'from-[#7c3aed]', 'to-[#9333ea]', 'text-white');
+                    tab.classList.remove('text-zinc-400');
+
+                    const key = tab.getAttribute('data-preview');
+                    if (mockupContent && mockupData[key]) {
+                        mockupContent.innerHTML = mockupData[key];
+                    }
+                });
+            });
+
+            // 3. Processo Interativo ("Do Conceito à Tela" - 4 Etapas)
+            const stepBtns = document.querySelectorAll('.step-btn');
+            const stepsData = [
+                {
+                    badge: 'Etapa 01 • Alinhamento Estratégico',
+                    title: '01. Diagnóstico & Conceito',
+                    desc: 'Mapeamos os objetivos comerciais, gargalos operacionais e referências visuais da sua empresa. Definimos o cronograma exato, a arquitetura tecnológica ou criativa e os indicadores de sucesso antes de iniciar a execução.',
+                    deliverables: ['✓ Briefing Técnico & Criativo', '✓ Roadmap de Entregas', '✓ Arquitetura de Solução'],
+                    duration: '2 a 4 dias'
+                },
+                {
+                    badge: 'Etapa 02 • Direção Criativa & Experiência',
+                    title: '02. Protótipo & Design',
+                    desc: 'Desenhamos a identidade visual, os wireframes e o protótipo navegável das telas ou o storyboard dos vídeos. Você visualiza e valida toda a experiência estética antes mesmo da linha final de código ou renderização.',
+                    deliverables: ['✓ Protótipo Interativo UI/UX', '✓ Identidade & Styleguide', '✓ Roteiro & Direção de Arte'],
+                    duration: '4 a 7 dias'
+                },
+                {
+                    badge: 'Etapa 03 • Engenharia & Audiovisual',
+                    title: '03. Produção & Código',
+                    desc: 'Transformamos o protótipo aprovado em realidade: codificação limpa do sistema, configuração das automações e APIs, ou edição de vídeo com motion graphics e ritmo de alta retenção.',
+                    deliverables: ['✓ Código Limpo & Responsivo', '✓ Integrações & Fluxos Ativos', '✓ Edição & Motion Finalizados'],
+                    duration: '7 a 20 dias'
+                },
+                {
+                    badge: 'Etapa 04 • Go-Live & Performance',
+                    title: '04. Entrega & Escala',
+                    desc: 'Publicamos o sistema em produção com testes rigorosos de segurança e velocidade, entregamos os arquivos mestres e treinamos sua equipe para operar e escalar os resultados com autonomia.',
+                    deliverables: ['✓ Deploy em Produção', '✓ Treinamento da Equipe', '✓ Suporte & Evolução Contínua'],
+                    duration: 'Contínuo'
+                }
+            ];
+
+            stepBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const idx = parseInt(btn.getAttribute('data-step'), 10);
+                    stepBtns.forEach((b, i) => {
+                        const numBadge = b.querySelector('.step-num');
+                        const icon = b.querySelector('.step-icon');
+                        if (i === idx) {
+                            b.className = 'step-btn text-left p-5 rounded-2xl bg-[#18181b] border-2 border-[#7c3aed] shadow-[0_0_25px_rgba(124,58,237,0.22)] transition-all cursor-pointer';
+                            if (numBadge) numBadge.className = 'step-num font-display font-extrabold text-sm px-3 py-1 rounded-lg bg-[#7c3aed] text-white';
+                            if (icon) {
+                                icon.classList.remove('text-zinc-400');
+                                icon.classList.add('text-[#9333ea]');
+                            }
+                        } else {
+                            b.className = 'step-btn text-left p-5 rounded-2xl bg-[#18181b]/70 border border-white/10 hover:border-[#7c3aed]/50 transition-all cursor-pointer';
+                            if (numBadge) numBadge.className = 'step-num font-display font-extrabold text-sm px-3 py-1 rounded-lg bg-white/10 text-[#cbd5e1]';
+                            if (icon) {
+                                icon.classList.remove('text-[#9333ea]');
+                                icon.classList.add('text-zinc-400');
+                            }
+                        }
+                    });
+
+                    const data = stepsData[idx];
+                    if (data) {
+                        document.getElementById('step-badge').textContent = data.badge;
+                        document.getElementById('step-title').textContent = data.title;
+                        document.getElementById('step-desc').textContent = data.desc;
+                        document.getElementById('step-duration').textContent = data.duration;
+                        document.getElementById('step-deliverables').innerHTML = data.deliverables
+                            .map(item => `<span class="px-3.5 py-1.5 rounded-lg bg-[#09090b] border border-white/10 text-xs font-medium text-[#cbd5e1]">${item}</span>`)
+                            .join('');
+                    }
+                });
+            });
+
+            // 4. Filtro da Vitrine de Cases / Portfólio
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const portfolioCards = document.querySelectorAll('.portfolio-card');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => {
+                        b.classList.remove('bg-gradient-to-r', 'from-[#7c3aed]', 'to-[#9333ea]', 'text-white');
+                        b.classList.add('text-zinc-400');
+                    });
+                    btn.classList.add('bg-gradient-to-r', 'from-[#7c3aed]', 'to-[#9333ea]', 'text-white');
+                    btn.classList.remove('text-zinc-400');
+
+                    const filter = btn.getAttribute('data-filter');
+                    portfolioCards.forEach(card => {
+                        const category = card.getAttribute('data-category');
+                        if (filter === 'todos' || filter === category) {
+                            card.classList.remove('hidden');
+                        } else {
+                            card.classList.add('hidden');
+                        }
+                    });
+                });
+            });
+
+            // 5. Seleção Múltipla de Serviços no Simulador & Pré-seleção via Pacotes Comerciais
+            const servicePills = document.querySelectorAll('.service-pill');
+            const selectedServicesInput = document.getElementById('selected-services');
+            const packageBtns = document.querySelectorAll('.select-package-btn');
+            const projectDetailsTextarea = document.getElementById('project-details');
+
+            function updateSelectedServicesField() {
+                const active = Array.from(servicePills)
+                    .filter(p => p.classList.contains('active-pill'))
+                    .map(p => p.getAttribute('data-service'));
+                selectedServicesInput.value = active.join(', ');
+            }
+
+            function setPillState(pill, isActive) {
+                const indicator = pill.querySelector('.pill-indicator');
+                if (isActive) {
+                    pill.classList.add('active-pill', 'border-2', 'border-[#7c3aed]', 'bg-[#7c3aed]/15', 'font-semibold', 'text-[#f8fafc]');
+                    pill.classList.remove('border', 'border-white/10', 'bg-[#18181b]', 'font-medium', 'text-zinc-300');
+                    if (indicator) {
+                        indicator.textContent = '✓';
+                        indicator.classList.remove('text-zinc-500');
+                        indicator.classList.add('text-[#9333ea]');
+                    }
+                } else {
+                    pill.classList.remove('active-pill', 'border-2', 'border-[#7c3aed]', 'bg-[#7c3aed]/15', 'font-semibold', 'text-[#f8fafc]');
+                    pill.classList.add('border', 'border-white/10', 'bg-[#18181b]', 'font-medium', 'text-zinc-300');
+                    if (indicator) {
+                        indicator.textContent = '+';
+                        indicator.classList.remove('text-[#9333ea]');
+                        indicator.classList.add('text-zinc-500');
+                    }
+                }
+            }
+
+            servicePills.forEach(pill => {
+                pill.addEventListener('click', () => {
+                    const currentlyActive = pill.classList.contains('active-pill');
+                    setPillState(pill, !currentlyActive);
+                    updateSelectedServicesField();
+                });
+            });
+
+            packageBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const pkgName = btn.getAttribute('data-select-package');
+                    servicePills.forEach(pill => {
+                        const s = pill.getAttribute('data-service');
+                        if (pkgName === 'Projeto Full-Stack') {
+                            setPillState(pill, true);
+                        } else if (pkgName === 'Presença & Vídeo') {
+                            setPillState(pill, s.includes('Design') || s.includes('Vídeo'));
+                        } else if (pkgName === 'Sistemas & Automação') {
+                            setPillState(pill, s.includes('Sistemas') || s.includes('Automação'));
+                        }
+                    });
+                    updateSelectedServicesField();
+
+                    if (projectDetailsTextarea) {
+                        projectDetailsTextarea.value = `Olá, equipe VK STUDIO! Tenho interesse no pacote "${pkgName}". Gostaria de agendar um diagnóstico para minha empresa.`;
+                    }
+
+                    const target = document.getElementById('orcamento');
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            });
+
+            // 6. Validação, Confirmação Visual & Envio Direto para o WhatsApp
+            const quoteForm = document.getElementById('quote-form');
+            const formFeedback = document.getElementById('form-feedback');
+            const formError = document.getElementById('form-error');
+            const feedbackSummary = document.getElementById('feedback-summary');
+            const sendWhatsappBtn = document.getElementById('send-whatsapp-btn');
+
+            function buildWhatsappMessage() {
+                const name = document.getElementById('client-name').value.trim() || 'Não informado';
+                const company = document.getElementById('company-name').value.trim() || 'Não informada';
+                const whatsapp = document.getElementById('client-whatsapp').value.trim() || 'Não informado';
+                const services = selectedServicesInput.value || 'Consultoria Sob Medida';
+                const urgency = document.getElementById('project-urgency').value;
+                const details = document.getElementById('project-details').value.trim() || 'Gostaria de solicitar um orçamento.';
+
+                return `Olá, VK STUDIO! Vim pela landing page e gostaria de solicitar um orçamento:\n\n*Nome:* ${name}\n*Empresa:* ${company}\n*WhatsApp:* ${whatsapp}\n*Serviços:* ${services}\n*Prazo Desejado:* ${urgency}\n*Briefing:* ${details}`;
+            }
+
+            if (quoteForm) {
+                quoteForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const services = selectedServicesInput.value.trim();
+                    const name = document.getElementById('client-name').value.trim();
+                    const company = document.getElementById('company-name').value.trim();
+                    const whatsapp = document.getElementById('client-whatsapp').value.trim();
+                    const details = document.getElementById('project-details').value.trim();
+
+                    if (!services || !name || !company || !whatsapp || !details) {
+                        formError.classList.remove('hidden');
+                        formFeedback.classList.add('hidden');
+                        return;
+                    }
+
+                    formError.classList.add('hidden');
+                    const urgency = document.getElementById('project-urgency').value;
+                    feedbackSummary.textContent = `Obrigado, ${name} (${company}). Registramos sua solicitação para [${services}] com prazo "${urgency}". Nossa equipe retornará no WhatsApp ${whatsapp}.`;
+                    formFeedback.classList.remove('hidden');
+                });
+            }
+
+            if (sendWhatsappBtn) {
+                sendWhatsappBtn.addEventListener('click', () => {
+                    const text = encodeURIComponent(buildWhatsappMessage());
+                    window.open(`https://wa.me/5581994462508?text=${text}`, '_blank', 'noopener,noreferrer');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
